@@ -12,7 +12,7 @@ Every image on this page is made of real lines from the project it shows.
 
 An online bank where a transfer happens completely or not at all, and customers can only ever read their own accounts. Spring Boot, Spring Security, React.
 
-[The transfer](https://github.com/Amine-icame/ebank-app/blob/7f79033cf388437eb59625a04fd5f377ffc86a1e/ebank-backend/src/main/java/ma/emi/ebank_backend/services/BankAccountServiceImpl.java#L147-L152) · [The JWT filter](https://github.com/Amine-icame/ebank-app/blob/7f79033cf388437eb59625a04fd5f377ffc86a1e/ebank-backend/src/main/java/ma/emi/ebank_backend/security/filters/JwtAuthorizationFilter.java#L47-L64) · [Who can see an account](https://github.com/Amine-icame/ebank-app/blob/7f79033cf388437eb59625a04fd5f377ffc86a1e/ebank-backend/src/main/java/ma/emi/ebank_backend/web/BankAccountRestController.java#L69-L76) · [Repository](https://github.com/Amine-icame/Ebank-App)
+[The transfer](https://github.com/Amine-icame/ebank-app/blob/ed8a033d430b17a15fa3d0625c9dcfa057683aa5/ebank-backend/src/main/java/ma/emi/ebank_backend/services/BankAccountServiceImpl.java#L147-L152) · [The JWT filter](https://github.com/Amine-icame/ebank-app/blob/ed8a033d430b17a15fa3d0625c9dcfa057683aa5/ebank-backend/src/main/java/ma/emi/ebank_backend/security/filters/JwtAuthorizationFilter.java#L48-L64) · [Who can see an account](https://github.com/Amine-icame/ebank-app/blob/ed8a033d430b17a15fa3d0625c9dcfa057683aa5/ebank-backend/src/main/java/ma/emi/ebank_backend/web/BankAccountRestController.java#L69-L76) · [Repository](https://github.com/Amine-icame/Ebank-App)
 
 ## Shop microservices
 
