@@ -28,7 +28,7 @@ const hero = theme => ({ w: 1200, h: 600, frames: 145, frame(t, st) {
 /* ---------------------------------------------------------------- Projects, each written in its own code */
 const W = 1200, H = 440;
 const strip = (key, seconds, scene) => theme => { let text; return { w: W, h: H, frames: Math.round(seconds * 13), frame(t, st) { text ??= typeset(CODE[key], st.cols, st.rows, 3); return { theme, text, ...scene(t) }; } }; };
-const label = (x, P, s, a, b, v, hot = 0, align = "center") => { if (v < 0.02) return; x.globalAlpha = v; x.fillStyle = hot ? P.accent : P.ink; x.font = `600 34px ${FONT}`; x.textAlign = align; x.textBaseline = "middle"; const w = x.measureText(s).width; const l = align === "center" ? a - w / 2 : a; x.save(); x.globalAlpha = v * 0.94; x.fillStyle = P.page; x.fillRect(l - 14, b - 26, w + 28, 50); x.restore(); x.fillText(s, a, b + 1); x.globalAlpha = 1; };
+const label = (x, P, s, a, b, v, hot = 0, align = "center") => { if (v < 0.02) return; x.globalAlpha = v; x.fillStyle = hot ? P.accent : P.ink; x.font = `600 34px ${FONT}`; x.textAlign = align; x.textBaseline = "middle"; const w = x.measureText(s).width; const l = align === "center" ? a - w / 2 : a; x.save(); x.globalAlpha = v * 0.97; x.globalCompositeOperation = "destination-out"; x.fillRect(l - 14, b - 26, w + 28, 50); x.restore(); x.fillText(s, a, b + 1); x.globalAlpha = 1; };
 const dot = (x, a, b, r, v, hot) => { x.fillStyle = ink(v, hot); x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
 
 // E-Bank: the debit and the credit are written together, or neither is.
@@ -71,6 +71,6 @@ function xray(t) {
 }
 
 const SCENES = { hero, ebank: strip("ebank", 8, transfer), breaker: strip("breaker", 8, breaker), delivery: strip("delivery", 7, trace), xray: strip("xray", 7, xray) };
-export const FILMS = Object.fromEntries(Object.entries(SCENES).flatMap(([k, f]) => ["light", "dark"].map(th => [`${k}-${th}`, f(th)])));
+export const FILMS = Object.fromEntries(Object.entries(SCENES).map(([k, f]) => [k, f("clear")]));
 // The profile picture: an A made of code.
 FILMS.avatar = { w: 600, h: 600, frames: 1, frame(_, st) { return { theme: "dark", text: typeset(CODE.ebank, st.cols, st.rows, 40), draw(x) { x.fillStyle = ink(1); type(x, 560); x.fillText("A", 300, 492); } }; } };

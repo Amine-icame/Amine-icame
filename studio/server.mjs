@@ -13,6 +13,7 @@ createServer(async (q, r) => {
       const parts = []; for await (const c of q) parts.push(c); await writeFile(join(dir, `${m[2]}.png`), Buffer.concat(parts)); r.writeHead(204).end(); return;
     }
     const file = join(root, path || "studio/index.html"); if (!file.startsWith(root)) throw 0;
-    r.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" }).end(await readFile(file));
+    const body = await readFile(file);
+    r.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" }).end(body);
   } catch { r.writeHead(404).end("not found"); }
 }).listen(4321, "127.0.0.1", () => console.log("studio on http://localhost:4321"));

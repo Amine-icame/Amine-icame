@@ -2,9 +2,10 @@
 // The drawing is a plain 2D canvas: red is brightness, green turns the ink to the accent colour.
 export const CW = 6, CH = 10; // one character cell, in pixels
 export const FONT = "Bahnschrift, 'DIN Alternate', sans-serif";
+// The films are transparent: these inks read equally well on GitHub's white and dark pages, whatever the theme setting.
 export const PAPER = {
-  light: { page: "#ffffff", ink: "#0a0f1c", dim: "#8592a6", accent: "#d93a00", rest: 0.22, fill: 0.36 },
-  dark: { page: "#0d1117", ink: "#f4f8ff", dim: "#6f8bb5", accent: "#ff6a33", rest: 0.19, fill: 0.42 },
+  clear: { ink: "#6381c4", dim: "#6381c4", accent: "#f2541b", rest: 0.3, fill: 1, cut: 0.62 },
+  dark: { page: "#0d1117", ink: "#f4f8ff", dim: "#6f8bb5", accent: "#ff6a33", rest: 0.19, fill: 0.42, cut: 0 },
 };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
@@ -29,10 +30,10 @@ void main(){
 }`;
 const FRAG = `#version 300 es
 precision highp float;
-in vec2 vUv; in vec2 vCell; flat in float vGlyph; flat in vec3 vTone; uniform sampler2D uAtlas; uniform vec3 uInk,uDim,uAccent; uniform float uFill; out vec4 o;
+in vec2 vUv; in vec2 vCell; flat in float vGlyph; flat in vec3 vTone; uniform sampler2D uAtlas; uniform vec3 uInk,uDim,uAccent; uniform float uFill, uCut; out vec4 o;
 void main(){
   vec2 c=vec2(mod(vGlyph,16.),floor(vGlyph/16.)); float g=texture(uAtlas,(c+vUv*vec2(.5,-.5)+.5)/vec2(16,6)).a;
-  vec2 b=step(abs(vCell)*vec2(1.18,1.2),vec2(1)); float a=clamp(g*1.25,0.,1.)*clamp(vTone.x,0.,1.); a=max(a,b.x*b.y*vTone.z*uFill);
+  vec2 b=step(abs(vCell)*vec2(1.18,1.2),vec2(1)); float a=clamp(g*1.25,0.,1.)*clamp(vTone.x,0.,1.); a=uCut>0.?mix(a,b.x*b.y*(1.-uCut*g),clamp(vTone.z,0.,1.)):max(a,b.x*b.y*vTone.z*uFill); // clear films: solid shapes with the code cut out of them
   vec3 k=mix(mix(uDim,uInk,smoothstep(.35,.9,vTone.x)),uAccent,vTone.y); o=vec4(k*a,a);
 }`;
 
@@ -73,9 +74,9 @@ export class Sheet {
     m.setTransform(1, 0, 0, 1, 0, 0); m.globalAlpha = 1; m.fillStyle = "#000"; m.fillRect(0, 0, this.mask.width, this.mask.height); m.setTransform(0.5, 0, 0, 0.5, 0, 0); s.draw?.(m);
     g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, this.mt); g.texSubImage2D(g.TEXTURE_2D, 0, 0, 0, g.RGBA, g.UNSIGNED_BYTE, this.mask);
     const u = (n, ...v) => g[`uniform${v.length}f`](this.loc(n), ...v);
-    u("uZoom", s.zoom ?? 1); u("uAt", ...(s.at ?? [0, 0])); u("uOpen", s.open ?? 1); u("uSwirl", s.swirl ?? 0); u("uSweep", s.sweep ?? 1e5); u("uFocus", ...(s.focus ?? [-9, 0, 0, 0])); u("uRest", P.rest); u("uLit", s.quiet ?? 1); u("uFill", P.fill);
+    u("uZoom", s.zoom ?? 1); u("uAt", ...(s.at ?? [0, 0])); u("uOpen", s.open ?? 1); u("uSwirl", s.swirl ?? 0); u("uSweep", s.sweep ?? 1e5); u("uFocus", ...(s.focus ?? [-9, 0, 0, 0])); u("uRest", P.rest); u("uLit", s.quiet ?? 1); u("uFill", P.fill); u("uCut", P.cut);
     u("uInk", ...rgb(P.ink)); u("uDim", ...rgb(P.dim)); u("uAccent", ...rgb(P.accent));
     g.viewport(0, 0, this.w, this.h); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, this.n);
-    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = P.page; x.fillRect(0, 0, this.w, this.h); x.drawImage(this.glc, 0, 0); s.over?.(x, P);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, this.w, this.h); if (P.page) { x.fillStyle = P.page; x.fillRect(0, 0, this.w, this.h); } x.drawImage(this.glc, 0, 0); s.over?.(x, P);
   }
 }
