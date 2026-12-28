@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.webp"><img src="assets/hero-light.webp" width="100%" alt="Amine Içame, written with source code from the projects below. The view dives into the letters until a line of Spring Security becomes readable, then the characters scatter and form the name again."></picture>
+<img src="assets/hero-dark.webp" width="100%" alt="Amine Içame, written with source code from the projects below. The view dives into the letters until a line of Spring Security becomes readable, then the characters scatter and form the name again.">
 
 **Full stack engineer, Java/Spring and React.** I build secure APIs and the real-time interfaces on top of them. Based in Rabat, Morocco, and open to new work.
 
@@ -8,7 +8,7 @@ Every image on this page is made of real lines from the project it shows.
 
 ## E-Bank
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ebank-dark.webp"><img src="assets/ebank-light.webp" width="100%" alt="A transfer drawn in source code: the debit is rolled back when the credit fails, then both are committed."></picture>
+<img src="assets/ebank-dark.webp" width="100%" alt="A transfer drawn in source code: the debit is rolled back when the credit fails, then both are committed.">
 
 An online bank where a transfer happens completely or not at all, and customers can only ever read their own accounts. Spring Boot, Spring Security, React.
 
@@ -16,7 +16,7 @@ An online bank where a transfer happens completely or not at all, and customers 
 
 ## Shop microservices
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/breaker-dark.webp"><img src="assets/breaker-light.webp" width="100%" alt="A circuit drawn in source code: the switch opens when the product service fails, and closes when it recovers."></picture>
+<img src="assets/breaker-dark.webp" width="100%" alt="A circuit drawn in source code: the switch opens when the product service fails, and closes when it recovers.">
 
 When the product service slows down, the circuit opens and orders keep getting an answer. Spring Cloud Gateway, Eureka, Resilience4j.
 
@@ -24,7 +24,7 @@ When the product service slows down, the circuit opens and orders keep getting a
 
 ## Delivery platform
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/delivery-dark.webp"><img src="assets/delivery-light.webp" width="100%" alt="A request trace drawn in source code, crossing the gateway, identity, customer, product, order and delivery services."></picture>
+<img src="assets/delivery-dark.webp" width="100%" alt="A request trace drawn in source code, crossing the gateway, identity, customer, product, order and delivery services.">
 
 Eight Spring services and a React front end that start with one command. Zipkin follows each request from the gateway to the last service.
 
@@ -32,7 +32,7 @@ Eight Spring services and a React front end that start with one command. Zipkin 
 
 ## AI-Rad Expert
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/xray-dark.webp"><img src="assets/xray-light.webp" width="100%" alt="A pair of lungs drawn in source code. A scan passes over them and marks one area."></picture>
+<img src="assets/xray-dark.webp" width="100%" alt="A pair of lungs drawn in source code. A scan passes over them and marks one area.">
 
 Finds pneumonia on chest X-rays with 99% recall and 89% accuracy, shows where the model looked, and drafts the report. PyTorch, DenseNet121, Grad-CAM++. Built with Salma Benomar.
 
