@@ -1,113 +1,58 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.webp"><img src="assets/hero-light.webp" width="100%" alt="Amine Içame, full stack engineer. Five acrylic plates, from PostgreSQL to React, open up while a request travels down through them and back."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.webp"><img src="assets/hero-light.webp" width="100%" alt="Amine Içame, written with source code from the projects below. The view dives into the letters until a line of Spring Security becomes readable, then the characters scatter and form the name again."></picture>
 
-I build secure Java/Spring APIs and the real-time React interfaces on top of them. Based in Rabat, Morocco, and open to new work.
+**Full stack engineer, Java/Spring and React.** I build secure APIs and the real-time interfaces on top of them. Based in Rabat, Morocco, and open to new work.
 
-[LinkedIn](https://www.linkedin.com/in/amine_icame)
+**[See my portfolio](https://amine-portfolio-nu-lovat.vercel.app/en)** · [En français](https://amine-portfolio-nu-lovat.vercel.app) · [LinkedIn](https://www.linkedin.com/in/amine_icame)
 
-## Selected work
+Every image on this page is made of real lines from the project it shows.
 
-<table><tr>
-<td width="50%" valign="top">
+## E-Bank
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/isoveille-dark.webp"><img src="assets/isoveille-light.webp" width="100%" alt="A 5 by 5 risk matrix in coloured acrylic: red columns shrink to green as actions close."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ebank-dark.webp"><img src="assets/ebank-light.webp" width="100%" alt="A transfer drawn in source code: the debit is rolled back when the credit fails, then both are committed."></picture>
 
-### Isoveille
+An online bank where a transfer happens completely or not at all, and customers can only ever read their own accounts. Spring Boot, Spring Security, React.
 
-Risk and compliance SaaS. I built the entire front end: 10+ modules, per-module access rights, typed forms.
+[The transfer](https://github.com/Amine-icame/ebank-app/blob/7f79033cf388437eb59625a04fd5f377ffc86a1e/ebank-backend/src/main/java/ma/emi/ebank_backend/services/BankAccountServiceImpl.java#L147-L152) · [The JWT filter](https://github.com/Amine-icame/ebank-app/blob/7f79033cf388437eb59625a04fd5f377ffc86a1e/ebank-backend/src/main/java/ma/emi/ebank_backend/security/filters/JwtAuthorizationFilter.java#L47-L64) · [Who can see an account](https://github.com/Amine-icame/ebank-app/blob/7f79033cf388437eb59625a04fd5f377ffc86a1e/ebank-backend/src/main/java/ma/emi/ebank_backend/web/BankAccountRestController.java#L69-L76) · [Repository](https://github.com/Amine-icame/Ebank-App)
 
-`React` `TanStack Query` `Zod`
+## Shop microservices
 
-Client project, private code
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/breaker-dark.webp"><img src="assets/breaker-light.webp" width="100%" alt="A circuit drawn in source code: the switch opens when the product service fails, and closes when it recovers."></picture>
 
-</td>
-<td width="50%" valign="top">
+When the product service slows down, the circuit opens and orders keep getting an answer. Spring Cloud Gateway, Eureka, Resilience4j.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chat-dark.webp"><img src="assets/chat-light.webp" width="100%" alt="Acrylic tokens landing one after another on a blue screen."></picture>
+[The circuit breaker](https://github.com/Amine-icame/microservice-commandes/blob/246a6492996edd84c758850a9b8ba5ed95fd23d0/microservice-commandes/src/main/java/com/ms/microservice_commandes/service/CommandeService.java#L79-L110) · [Repository](https://github.com/Amine-icame/microservice-commandes)
 
-### Real-time AI chat
+## Delivery platform
 
-Answers streamed token by token, behind a Next.js proxy that keeps the back end hidden.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/delivery-dark.webp"><img src="assets/delivery-light.webp" width="100%" alt="A request trace drawn in source code, crossing the gateway, identity, customer, product, order and delivery services."></picture>
 
-`Next.js` `SSE` `JWT`
+Eight Spring services and a React front end that start with one command. Zipkin follows each request from the gateway to the last service.
 
-Teal Technology Services, private code
+[Repository](https://github.com/Amine-icame/delivery-microservices-pfa)
 
-</td>
-</tr></table>
+## AI-Rad Expert
 
-<table><tr>
-<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/xray-dark.webp"><img src="assets/xray-light.webp" width="100%" alt="A pair of lungs drawn in source code. A scan passes over them and marks one area."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ebank-dark.webp"><img src="assets/ebank-light.webp" width="100%" alt="Two slabs travel together through a green gate, from one account to the other."></picture>
+Finds pneumonia on chest X-rays with 99% recall and 89% accuracy, shows where the model looked, and drafts the report. PyTorch, DenseNet121, Grad-CAM++. Built with Salma Benomar.
 
-### E-Bank
+[Repository](https://github.com/Amine-icame/Projet_Pneumonie_IA)
 
-Transfers are all or nothing, and customers can only ever read their own accounts.
+## In production
 
-`Spring Security` `JWT` `React`
+This code belongs to clients, so I can describe it but not show it.
 
-[Read the code](https://github.com/Amine-icame/Ebank-App)
+- **Isoveille**, regulatory compliance SaaS. I built the entire front end: more than ten modules, access rights per module, typed forms. React, TanStack Query, Zod.
+- **Teal Technology Services**, real-time AI chat. Answers stream token by token through a Next.js proxy that keeps the back end hidden.
 
-</td>
-<td width="50%" valign="top">
+## What I work with
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/breaker-dark.webp"><img src="assets/breaker-light.webp" width="100%" alt="Two services turn red, a barrier drops, and requests come back with a fallback answer."></picture>
-
-### Circuit breaker
-
-When the product service slows down, the circuit opens and the shop keeps answering.
-
-`Spring Cloud` `Resilience4j`
-
-[Read the code](https://github.com/Amine-icame/microservice-commandes)
-
-</td>
-</tr></table>
-
-<table><tr>
-<td width="50%" valign="top">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/delivery-dark.webp"><img src="assets/delivery-light.webp" width="100%" alt="A white light hops across eight services, lighting each one in turn."></picture>
-
-### Delivery platform
-
-Eight services, one database per business domain. Every request can be followed in Zipkin.
-
-`Spring Cloud` `PostgreSQL` `Docker`
-
-[Read the code](https://github.com/Amine-icame/delivery-microservices-pfa)
-
-</td>
-<td width="50%" valign="top">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/xray-dark.webp"><img src="assets/xray-light.webp" width="100%" alt="A sheet of light sweeps through glass slices and leaves a red mark on a drawing of lungs."></picture>
-
-### AI-Rad Expert
-
-Finds pneumonia on chest X-rays with 99% recall (89% accuracy), then shows where the model looked.
-
-`PyTorch` `DenseNet121` `Grad-CAM++`
-
-[Read the code](https://github.com/Amine-icame/Projet_Pneumonie_IA)
-
-</td>
-</tr></table>
-
-## Straight to the interesting lines
-
-- [A transfer that cannot half-happen](https://github.com/Amine-icame/ebank-app/blob/7f79033cf388437eb59625a04fd5f377ffc86a1e/ebank-backend/src/main/java/ma/emi/ebank_backend/services/BankAccountServiceImpl.java#L147-L152): one transaction around the debit and the credit.
-- [A JWT filter written by hand](https://github.com/Amine-icame/ebank-app/blob/7f79033cf388437eb59625a04fd5f377ffc86a1e/ebank-backend/src/main/java/ma/emi/ebank_backend/security/filters/JwtAuthorizationFilter.java#L47-L64): checks the signature, then rebuilds the roles.
-- [Customers who only see their own accounts](https://github.com/Amine-icame/ebank-app/blob/7f79033cf388437eb59625a04fd5f377ffc86a1e/ebank-backend/src/main/java/ma/emi/ebank_backend/web/BankAccountRestController.java#L69-L76): identity comes from the token, never from the request.
-- [A call protected by a circuit breaker](https://github.com/Amine-icame/microservice-commandes/blob/246a6492996edd84c758850a9b8ba5ed95fd23d0/microservice-commandes/src/main/java/com/ms/microservice_commandes/service/CommandeService.java#L79-L110): slow service in, fallback answer out.
-
-## The stack, top to bottom
-
-| Layer | What I use |
+| | |
 |---|---|
-| Interface | React, Next.js, TypeScript, TanStack Query, Recharts |
-| API | Spring Boot, REST, OpenAPI, Server-Sent Events |
-| Security | Spring Security, JWT, role-based access |
-| Services | Spring Cloud, Resilience4j, Docker, Zipkin |
-| Data | PostgreSQL, MySQL, Oracle, SQL Server |
+| **Interface** | React, Next.js, TypeScript, TanStack Query |
+| **API** | Spring Boot, REST, OpenAPI, Server-Sent Events |
+| **Security** | Spring Security, JWT, role-based access |
+| **Services** | Spring Cloud, Resilience4j, Docker, Zipkin |
+| **Data** | PostgreSQL, MySQL, Oracle, SQL Server |
 
-<sub>The films on this page come from a small WebGL ray tracer made for it. [See how it works](studio/engine.js).</sub>
+<sub>[How the films are made](studio/engine.js)</sub>
