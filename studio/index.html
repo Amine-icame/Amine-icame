@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>studio</title>
+<style>body{margin:0;background:#777;font:14px system-ui}canvas{display:block;max-width:100%;height:auto}</style>
+<script type="module">
+import { Studio } from "/studio/engine.js";
+import { FILMS } from "/studio/films.js";
+let st, cur;
+const use = f => { if (cur !== `${f.w}x${f.h}`) { st = new Studio(f.w, f.h); document.body.replaceChildren(st.canvas); cur = `${f.w}x${f.h}`; } return st; };
+const png = () => new Promise(r => st.canvas.toBlob(r, "image/png"));
+/** Preview one instant (t in 0..1). */
+window.shot = (name, t, spp = 24) => { const f = FILMS[name]; use(f).render(f.frame(t, st), spp); return "ok"; };
+/** Render a film, frame by frame, to studio/.frames/<name>. */
+window.film = async (name, spp = 32, step = 1) => { const f = FILMS[name]; use(f); const t0 = performance.now(); window.progress = 0;
+  for (let i = 0; i < f.frames; i += step) { st.render(f.frame(i / f.frames, st), spp); await fetch(`/frames/${name}/${String(i).padStart(4, "0")}`, { method: "POST", body: await png() }); window.progress = (i + 1) / f.frames; }
+  return ((performance.now() - t0) / 1000).toFixed(0) + " s"; };
+window.still = async (name, t, spp = 96) => { window.shot(name, t, spp); await fetch(`/frames/${name}/still`, { method: "POST", body: await png() }); return "saved"; };
+window.ready = true;
+</script>
